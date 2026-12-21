@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AVBARBER X DGRBARBER · Barbería</title>
+<title>AVBARBER X DGRBARBER · Barbería (Premium)</title>
 <meta name="claude:search" content="Web de una barbería con dos barberos, con reservas online. El cliente elige barbero, servicio, día y hora en un calendario y deja sus datos; también hay galería de cortes en vídeo y foto, precios y horario. Diseño negro con rojo, estilo página de barbería o app de citas.">
 
 <meta name="description" content="Barbería AVBARBER X DGRBARBER. Elige a tu barbero, Adam o Dario, y reserva tu corte online. Corte 5€, corte y barba 7€.">
@@ -74,10 +74,30 @@ section{padding:72px 0}
 </nav>
 
 <style>
-.hero{position:relative;min-height:calc(100svh - 64px);display:grid;place-items:center;text-align:center;overflow:hidden;padding:60px 0}
+.hero{position:relative;text-align:center;overflow:clip}
 .hero video,.hero .shade{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero .shade{background:radial-gradient(ellipse at center,rgba(0,0,0,.45),rgba(0,0,0,.9) 75%),linear-gradient(180deg,rgba(0,0,0,.3),#0a0a0a)}
 .hero .in{position:relative;z-index:1}
+#fx{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.2s}
+#fx.on{opacity:1;transition:none}
+.hero video{transform:scale(1.04);transform-origin:center}
+.stk{position:relative;min-height:calc(100svh - 64px);display:grid;place-items:center;overflow:hidden;padding:60px 0}
+.hero.fxon{height:200svh;min-height:0;display:block;padding:0;overflow:visible}
+.hero.fxon .stk{position:sticky;top:64px;height:calc(100svh - 64px);min-height:0}
+.hero.fxon .in{will-change:transform,opacity}
+.reveal-t{position:absolute;left:0;right:0;bottom:12%;z-index:1;text-align:center;font-family:Anton,sans-serif;font-size:clamp(28px,5vw,56px);text-transform:uppercase;opacity:0;transform:translateY(30px);pointer-events:none;text-shadow:0 4px 30px rgba(0,0,0,.7)}
+.reveal-t b{color:var(--red);font-weight:400}
+.hero.fxon .shade{background:radial-gradient(ellipse at center,rgba(0,0,0,.15),rgba(0,0,0,.65) 80%),linear-gradient(180deg,transparent 60%,#0a0a0a)}
+.brand span{display:block}
+.brand .ch{display:inline-block;opacity:0;transform:translateY(60%) rotate(6deg);filter:blur(8px);animation:chIn .9s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes chIn{to{opacity:1;transform:none;filter:none}}
+.brand .x{animation:spinIn 1.2s .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes spinIn{from{opacity:0;transform:rotate(-180deg) scale(.2)}to{opacity:1;transform:none}}
+.hero .pole,.hero .cta{animation:fadeUp 1s 1.4s both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.scrollhint{position:absolute;left:50%;bottom:22px;z-index:1;width:26px;height:42px;border:2px solid rgba(255,255,255,.5);border-radius:14px;transform:translateX(-50%)}
+.scrollhint::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:sh 1.6s infinite}
+@keyframes sh{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
 .brand{font-family:Anton,sans-serif;text-transform:uppercase;line-height:.9;margin:0;font-weight:400}
 .brand span{display:block;font-size:clamp(52px,15vw,170px);letter-spacing:.01em;text-shadow:0 6px 40px rgba(0,0,0,.6)}
 .brand .x{font-size:clamp(40px,10vw,110px);color:var(--red);line-height:1;margin:-.06em 0}
@@ -85,18 +105,40 @@ section{padding:72px 0}
 .pole i{width:5px;height:5px;border-radius:50%;background:var(--red);align-self:center}
 .hero .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
 </style>
-<header class="hero" id="inicio">
- <video autoplay muted loop playsinline preload="metadata" poster="media/adam-v13.jpg" src="media/adam-v13.mp4"></video>
+<header class="hero" id="inicio"><div class="stk">
+ <video autoplay muted loop playsinline preload="metadata" poster="media/hero.jpg" src="media/hero.mp4"></video>
+ <canvas id="fx" aria-hidden="true"></canvas>
  <div class="shade"></div>
  <div class="in wrap">
   <h1 class="brand"><span>AVBARBER</span><span class="x">✕</span><span>DGRBARBER</span></h1>
   <div class="pole"><span>Barbería</span><i></i><span>Cortes desde 5€</span><i></i><span>Reserva online</span></div>
   <div class="cta">
-   <a class="btn" href="#reservar">Reservar cita</a>
-   <a class="btn ghost" href="#barberos">Elige tu barbero</a>
+   <a class="btn mag" href="#reservar">Reservar cita</a>
+   <a class="btn ghost mag" href="#barberos">Elige tu barbero</a>
   </div>
  </div>
-</header>
+ <div class="reveal-t" id="revT" aria-hidden="true">Cortes reales.<br><b>Barbería de verdad.</b></div>
+ <span class="scrollhint" aria-hidden="true"></span>
+</div></header>
+
+<style>
+.marq{overflow:hidden;background:var(--red);color:#fff;border-block:1px solid #ff4d58;padding:14px 0;transform:rotate(-1.2deg);margin:-14px -10px 0;position:relative;z-index:2}
+.marq div{display:flex;gap:40px;width:max-content;animation:mq 26s linear infinite;font-family:Anton,sans-serif;font-size:clamp(22px,3vw,34px);text-transform:uppercase;white-space:nowrap}
+.marq span::after{content:"✕";margin-left:40px;opacity:.6}
+@keyframes mq{to{transform:translateX(-50%)}}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.tilt{transform-style:preserve-3d;transition:transform .25s ease-out;will-change:transform}
+.tilt .glare{position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.18),transparent 45%);opacity:0;transition:opacity .3s}
+.tilt:hover .glare{opacity:1}
+.cur{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid rgba(255,255,255,.7);border-radius:50%;pointer-events:none;z-index:99;transition:width .2s,height .2s,margin .2s,background .2s,border-color .2s;mix-blend-mode:difference}
+.cur.big{width:64px;height:64px;margin:-32px 0 0 -32px;background:#fff;border-color:#fff}
+@media(hover:none){.cur{display:none}}
+</style>
+<div class="marq" aria-hidden="true"><div>
+ <span>Corte 5€</span><span>Corte y barba 7€</span><span>Corte y skincare 7€</span><span>Corte completo 9€</span><span>Reserva online</span>
+ <span>Corte 5€</span><span>Corte y barba 7€</span><span>Corte y skincare 7€</span><span>Corte completo 9€</span><span>Reserva online</span>
+</div></div>
 
 <style>
 .barbers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:32px}
@@ -117,12 +159,12 @@ section{padding:72px 0}
   <div class="kick">El equipo</div>
   <h2>Elige tu barbero</h2>
   <div class="barbers">
-   <article class="bcard">
+   <article class="bcard tilt"><span class="glare"></span>
     <img src="media/dario-perfil.jpg" alt="Dario pelando a un cliente" loading="lazy" style="object-position:30% 30%">
     <h3>Dario</h3><p>DGRBARBER</p><div class="rate" data-rate="dario"></div>
     <div class="acts"><button class="btn" data-book="dario">Reservar<span class="lg"> con Dario</span></button><a class="btn ghost" href="#galeria" data-gal="dario">Sus cortes</a></div>
    </article>
-   <article class="bcard">
+   <article class="bcard tilt"><span class="glare"></span>
     <img src="media/adam-perfil.jpg" alt="Adam pelando a un cliente" loading="lazy" style="object-position:30% 30%">
     <h3>Adam</h3><p>AVBARBER</p><div class="rate" data-rate="adam"></div>
     <div class="acts"><button class="btn" data-book="adam">Reservar<span class="lg"> con Adam</span></button><a class="btn ghost" href="#galeria" data-gal="adam">Sus cortes</a></div>
@@ -316,6 +358,38 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 </style>
 <div class="dlg" id="dlg"><div class="box" id="dlgBox"></div></div>
 
+<style>
+.bot{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:80}
+.bot>button{width:60px;height:60px;border-radius:50%;border:0;background:var(--red);color:#fff;box-shadow:0 10px 30px rgba(225,29,42,.45);display:grid;place-items:center;animation:pulse 2.6s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 10px 30px rgba(225,29,42,.45),0 0 0 0 rgba(225,29,42,.5)}50%{box-shadow:0 10px 30px rgba(225,29,42,.45),0 0 0 12px rgba(225,29,42,0)}}
+.botp{position:absolute;right:0;bottom:74px;width:min(360px,calc(100vw - 36px));height:min(520px,calc(100svh - 120px));background:#121212;border:1px solid var(--line);border-radius:20px;display:none;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.botp.on{display:flex;animation:pop .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.96)}}
+.botp header{display:flex;align-items:center;gap:10px;padding:14px 16px;background:#0a0a0a;border-bottom:1px solid var(--line)}
+.botp header i{width:10px;height:10px;border-radius:50%;background:#22c55e}
+.botp header b{flex:1}
+.botp header button{background:none;border:0;color:#fff;width:40px;height:40px;font-size:18px}
+.msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+.msgs p{margin:0;max-width:85%;padding:10px 13px;border-radius:16px;font-size:15px;line-height:1.45;white-space:pre-line}
+.msgs .b{background:#1f1f1f;border-bottom-left-radius:4px}
+.msgs .u{background:var(--red);align-self:flex-end;border-bottom-right-radius:4px}
+.qs{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 10px}
+.qs button{border:1px solid var(--line);background:#0f0f0f;color:#fff;border-radius:999px;padding:8px 12px;font-size:13px}
+.botp form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
+.botp input{flex:1;min-height:44px}
+.botp form button{width:44px;border-radius:12px;border:0;background:var(--red);color:#fff;font-size:18px}
+</style>
+<div class="bot">
+ <div class="botp" id="botp" role="dialog" aria-label="Asistente de la barbería">
+  <header><i></i><b>Asistente AV ✕ DGR</b><button id="botx" aria-label="Cerrar chat">✕</button></header>
+  <div class="msgs" id="msgs"></div>
+  <div class="qs" id="qs"></div>
+  <form id="botf"><input id="boti" placeholder="Escribe tu pregunta…" autocomplete="off" aria-label="Tu pregunta"><button aria-label="Enviar">➤</button></form>
+ </div>
+ <button id="botb" aria-label="Abrir asistente"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></button>
+</div>
+<div class="cur" id="cur" aria-hidden="true"></div>
+
 <footer>
  <div class="wrap">
   <a href="#inicio" class="logo">AVBARBER<b>✕</b>DGRBARBER</a>
@@ -328,7 +402,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 {
 /* ======= CONFIGURACIÓN ======= */
 /* Pega aquí la URL del script de Google (termina en /exec). Si está vacía, la web funciona en modo prueba. */
-const API_URL = 'https://script.google.com/macros/s/AKfycbwZhf257erZcEHOCtgOwr6dgYThfcM7EDGy1YBfES-ekP3dG0LXuDvPgb1Kc9VcdfU/exec';
+const API_URL = '';
 const TZ = 'Europe/Madrid';
 const SLOT = 30;               // minutos por cita
 const DAYS_AHEAD = 28;         // hasta cuántos días se puede reservar
@@ -441,7 +515,7 @@ $('#burger').addEventListener('click',()=>$('#menu').classList.toggle('open'));
 $('#menu').addEventListener('click',e=>{if(e.target.tagName==='A')$('#menu').classList.remove('open')});
 
 /* ======= Servicios ======= */
-$('#svcs').innerHTML=SERVICES.map(s=>`<button class="svc" data-svc="${s.id}"><img src="${s.img}" alt="" loading="lazy"><h3>${s.name}</h3><div class="pr">${s.price}<small>€</small></div><div class="mn">30 min · Reservar</div></button>`).join('');
+$('#svcs').innerHTML=SERVICES.map(s=>`<button class="svc tilt" data-svc="${s.id}"><span class="glare"></span><img src="${s.img}" alt="" loading="lazy"><h3>${s.name}</h3><div class="pr">${s.price}<small>€</small></div><div class="mn">30 min · Reservar</div></button>`).join('');
 $('#svcs').addEventListener('click',e=>{const b=e.target.closest('[data-svc]');if(!b)return;st.service=b.dataset.svc;st.step=st.barber?2:0;renderBk();go('#reservar')});
 
 /* ======= Horario ======= */
@@ -749,6 +823,128 @@ document.addEventListener('click',e=>{
 renderBk();
 loadHours();
 loadReviews();
+
+/* ======= PREMIUM: fondo líquido ======= */
+{
+ const cv=$('#fx'),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const gl=!reduce&&cv.getContext('webgl',{antialias:false,premultipliedAlpha:false});
+ if(gl){
+  const vs='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+  const fs=`precision mediump float;uniform vec2 r;uniform float t;uniform vec2 m;
+  float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+  float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+  float fb(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.02+vec2(1.7,9.2);a*=.5;}return v;}
+  void main(){vec2 uv=gl_FragCoord.xy/r.y;vec2 mm=m*vec2(r.x/r.y,1.);
+   float d=distance(uv,mm);vec2 sw=(uv-mm)*exp(-d*3.5)*.9;
+   vec2 q=vec2(fb(uv*1.6+t*.05),fb(uv*1.6+vec2(5.2,1.3)-t*.04));
+   vec2 w=uv*1.4+q*1.8+sw*2.+t*.03;
+   float f=fb(w+fb(w+t*.06));
+   float ln=smoothstep(.0,.04,abs(fract(f*6.)-.5)-.44);
+   vec3 c=mix(vec3(.02,.02,.025),vec3(.42,.03,.06),smoothstep(.35,.75,f));
+   c=mix(c,vec3(.95,.12,.18),smoothstep(.68,.9,f));
+   c+=vec3(.9,.2,.25)*(1.-ln)*.18*smoothstep(.4,.8,f);
+   c+=vec3(.6,.08,.12)*exp(-d*4.)*.35;
+   gl_FragColor=vec4(c,1.);}`;
+  const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);return o};
+  const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
+  if(gl.getProgramParameter(pr,gl.LINK_STATUS)){
+   gl.useProgram(pr);
+   const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+   const lp=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(lp);gl.vertexAttribPointer(lp,2,gl.FLOAT,false,0,0);
+   const ur=gl.getUniformLocation(pr,'r'),ut=gl.getUniformLocation(pr,'t'),um=gl.getUniformLocation(pr,'m');
+   let mx=.5,my=.5,tx=.5,ty=.5,vis=true;const hero=$('#inicio');
+   const size=()=>{const k=Math.min(devicePixelRatio,1.5)*.6;cv.width=Math.round(cv.clientWidth*k);cv.height=Math.round(cv.clientHeight*k);gl.viewport(0,0,cv.width,cv.height)};
+   const fxRo=new ResizeObserver(size);fxRo.observe(cv);size();
+   const mv=(x,y)=>{const r=cv.getBoundingClientRect();tx=(x-r.left)/r.width;ty=1-(y-r.top)/r.height};
+   hero.addEventListener('pointermove',e=>mv(e.clientX,e.clientY));
+   hero.addEventListener('touchmove',e=>{const t=e.touches[0];if(t)mv(t.clientX,t.clientY)},{passive:true});
+   const fxIo=new IntersectionObserver(es=>{vis=es[0].isIntersecting});fxIo.observe(hero);
+   const t0=performance.now();
+   const loop=()=>{if(vis){mx+=(tx-mx)*.06;my+=(ty-my)*.06;gl.uniform2f(ur,cv.width,cv.height);gl.uniform1f(ut,(performance.now()-t0)/1000);gl.uniform2f(um,mx,my);gl.drawArrays(gl.TRIANGLES,0,3)}requestAnimationFrame(loop)};
+   loop();cv.classList.add('on');hero.classList.add('fxon');
+   /* Al deslizar: el líquido se disuelve y aparece el vídeo real */
+   const vid=hero.querySelector('video'),inn=hero.querySelector('.in'),stk=hero.querySelector('.stk'),shade=hero.querySelector('.shade'),rt=$('#revT'),hint=hero.querySelector('.scrollhint');
+   const ease=x=>x<0?0:x>1?1:x*x*(3-2*x);
+   let ticking=false;
+   const onScroll=()=>{ticking=false;
+    const span=hero.offsetHeight-stk.offsetHeight;const p=span>0?Math.min(1,Math.max(0,-hero.getBoundingClientRect().top/span)):0;
+    const a=ease(p/.55);                       // 0→1 durante la primera mitad
+    cv.style.opacity=String(1-a);
+    shade.style.opacity=String(1-a*.55);
+    inn.style.transform=`translateY(${-a*70}px) scale(${1-a*.12})`;
+    inn.style.opacity=String(1-ease((p-.5)/.3));
+    const b=ease((p-.45)/.3);rt.style.opacity=String(b);rt.style.transform=`translateY(${(1-b)*30}px)`;
+    hint.style.opacity=String(1-a);
+    vid.style.transform=`scale(${1.04-a*.04})`;
+    if(a>.02){if(vid.paused)vid.play().catch(()=>{})}else if(!vid.paused)vid.pause();
+   };
+   addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
+   setTimeout(()=>{vid.pause();onScroll()},1300);
+  }
+ }
+}
+
+/* ======= PREMIUM: título letra a letra ======= */
+{
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  let k=0;document.querySelectorAll('.brand span:not(.x)').forEach(sp=>{const t=sp.textContent;sp.textContent='';sp.setAttribute('aria-label',t);[...t].forEach(c=>{const e=document.createElement('span');e.className='ch';e.textContent=c;e.style.animationDelay=(k++*45)+'ms';e.setAttribute('aria-hidden','true');sp.appendChild(e)})});
+ }
+}
+
+/* ======= PREMIUM: aparecer al bajar ======= */
+{
+ const els=document.querySelectorAll('section h2, section .kick, .bcard, .svc, .gi, .rev, .sumr div, .days, .bk');
+ els.forEach((e,i)=>{e.classList.add('rv');e.style.transitionDelay=((i%4)*80)+'ms'});
+ if('IntersectionObserver' in window){const rvIo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvIo.unobserve(e.target)}}),{threshold:.12});els.forEach(e=>rvIo.observe(e));
+  new MutationObserver(()=>document.querySelectorAll('.gi:not(.rv),.rev:not(.rv),.sumr div:not(.rv)').forEach(e=>{e.classList.add('rv');rvIo.observe(e)})).observe(document.body,{childList:true,subtree:true});
+ }else els.forEach(e=>e.classList.add('in'));
+}
+
+/* ======= PREMIUM: tarjetas 3D, botones magnéticos y cursor ======= */
+{
+ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  document.addEventListener('pointermove',e=>{
+   const c=e.target.closest&&e.target.closest('.tilt');
+   document.querySelectorAll('.tilt').forEach(t=>{if(t!==c)t.style.transform=''});
+   if(c){const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+    c.style.transform=`perspective(900px) rotateY(${(x-.5)*10}deg) rotateX(${(.5-y)*10}deg) translateZ(0)`;c.style.setProperty('--gx',x*100+'%');c.style.setProperty('--gy',y*100+'%')}
+   const cur=$('#cur');cur.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;
+   cur.classList.toggle('big',!!(e.target.closest&&e.target.closest('a,button')));
+  });
+  document.querySelectorAll('.mag').forEach(b=>{
+   b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});
+   b.addEventListener('pointerleave',()=>{b.style.transform=''});
+  });
+ }else{const c=$('#cur');if(c)c.remove()}
+}
+
+/* ======= PREMIUM: asistente ======= */
+{
+ const msgs=$('#msgs'),P=$('#botp');
+ const fmtH=b=>[2,3,4,5,6,0,1].map(d=>{const r=(HOURS[b]||{})[d];return `${DAYN[d]}: ${r&&r.length?r.map(x=>x[0]+'–'+x[1]).join(', '):'cerrado'}`}).join('\n');
+ const A=[
+  {k:/precio|cuanto|cuesta|vale|tarifa|€|euro/,a:()=>'Estos son los precios:\n'+SERVICES.map(s=>`• ${s.name}: ${s.price}€`).join('\n')+'\nCada servicio dura unos 30 minutos.'},
+  {k:/horario|hora|abr|cierr|cuando|dia|sabado|lunes|domingo|viernes/,a:()=>{const same=JSON.stringify(HOURS.adam)===JSON.stringify(HOURS.dario);return same?'Nuestro horario:\n'+fmtH('adam'):'Horario de Adam:\n'+fmtH('adam')+'\n\nHorario de Dario:\n'+fmtH('dario')}},
+  {k:/reserv|cita|pedir|coger|turno/,a:()=>'Para reservar: pulsa «Reservar», elige barbero, servicio, día y hora, y pon tus datos. Te llega la confirmación por correo y un recordatorio 1 hora antes. ¿Te llevo a reservar?',go:'#reservar'},
+  {k:/cancel|anul|no puedo ir|cambiar/,a:()=>'Puedes cancelar hasta 1 hora antes desde «Cancelar cita» en el menú, con el código que te llegó al reservar y tu teléfono. Si tienes cuenta, también desde «Mis citas».'},
+  {k:/barber|adam|dario|quien|corta mejor/,a:()=>'Somos dos barberos: Adam (AVBARBER) y Dario (DGRBARBER). Puedes ver los trabajos de cada uno en la Galería y elegir con quién reservar.'},
+  {k:/opini|reseñ|valora|estrella/,a:()=>'Las opiniones están en la sección «Opiniones». Para dejar la tuya necesitas cuenta y haber tenido cita con ese barbero.'},
+  {k:/falt|no voy|no fui|multa|sancion|penaliz/,a:()=>'Si se falta a la cita acordada, será sancionado con 5€ el próximo servicio.'},
+  {k:/cuenta|registr|login|sesion|pin/,a:()=>'Puedes crear una cuenta con tu teléfono y un PIN de 4 números. Así tus datos se rellenan solos y ves tus citas.'},
+  {k:/hola|buenas|hey|ey/,a:()=>'¡Buenas! 👋 ¿En qué te ayudo? Puedes preguntarme por precios, horario, cómo reservar o cancelar.'},
+  {k:/gracias|perfecto|vale|ok/,a:()=>'¡A ti! Si necesitas algo más, aquí estoy. ✂️'}
+ ];
+ const add=(t,c)=>{const p=document.createElement('p');p.className=c;p.textContent=t;msgs.appendChild(p);msgs.scrollTop=msgs.scrollHeight};
+ const norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+ const answer=q=>{add(q,'u');const n=norm(q);const hit=A.find(x=>x.k.test(n));
+  setTimeout(()=>{if(hit){add(hit.a(),'b');if(hit.go)setQs(['Sí, reservar','Precios','Horario'])}else add('No te he entendido del todo 😅. Puedo ayudarte con precios, horario, reservas, cancelaciones y opiniones.','b')},350)};
+ const setQs=l=>{$('#qs').innerHTML=l.map(x=>`<button>${esc(x)}</button>`).join('')};
+ $('#qs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.textContent==='Sí, reservar'){P.classList.remove('on');go('#reservar');return}answer(b.textContent)});
+ $('#botf').addEventListener('submit',e=>{e.preventDefault();const v=$('#boti').value.trim();if(v){answer(v);$('#boti').value=''}});
+ let first=true;
+ $('#botb').addEventListener('click',()=>{P.classList.toggle('on');if(first){first=false;add('¡Hola! Soy el asistente de AVBARBER ✕ DGRBARBER. ¿En qué te ayudo?','b');setQs(['Precios','Horario','¿Cómo reservo?','Cancelar una cita'])}if(P.classList.contains('on'))setTimeout(()=>$('#boti').focus(),100)});
+ $('#botx').addEventListener('click',()=>P.classList.remove('on'));
+}
 }
 </script>
 </body>
